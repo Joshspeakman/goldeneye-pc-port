@@ -29,6 +29,7 @@ Two classes:
 | `GE_INTERPROOM_OFF` | `port/fast3d/gfx_pc.cpp:6059` | D578: disable the room-change exact fallback. | live switch |
 | `GE_INTERPREACH_OFF` | `port/fast3d/gfx_pc.cpp:6128` | D583: disable the REACH exact fallback. | live switch |
 | `GE_INTERPOBJ_OFF` | `port/fast3d/gfx_pc.cpp:2626` | D955: in-between presents draw objects at their tick pose again (no per-joint motion blend; counters still run). A group whose joints step more than 120 units in a tick is drawn exact. | live switch |
+| `GE_D955_BADPTR=1\|2` | `port/src/interpportal.c` (`ip_badptr_probe`, `ip_snapshot_objs`) | D955 test: from the 300th frame snapshot on, each frame also offers the object pass a copy of the first on-screen model with its matrix pointer set to -1 (what a never-drawn model can hold). `1`: the pool check must leave it out (one `D955 obj: left out a model...` line, no crash). `2`: the same with the check off, which reproduces the crash (`gfx_decode_mtx_words`, fault address -1). Needs frame interpolation on (`Video.FpsCap` above 60, or `GE_INTERP_FORCE=1`). | test probe |
 | `GE_INTERPPROPCAM_OFF` | `port/fast3d/gfx_pc.cpp:2436` | D954: in-between presents draw props at the exact camera again (no room-camera blend on the plain perspective). | live switch |
 | `GE_PCDUMP_PRESENTS` | `port/src/video.c:1539` | With `GE_PCDUMP`: one capture per present instead of per game frame. | live tooling |
 | `GE_NOTICKLOCK` | `port/src/libultra.c:1321` | D600: disable the display-locked retrace tick. | live switch |
