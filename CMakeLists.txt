@@ -330,6 +330,13 @@ endif()
 # cannot read DWARF unwind info on MinGW, so the EBP chain is the only way to
 # get a real backtrace of a hung/crashed game thread.
 add_compile_options(-fno-omit-frame-pointer)
+# The game brings its own sinf/cosf (src/libultra/gu) and every machine must call those. GCC knows the two
+# as builtins and, where the system library has a combined sincosf, turns a sinf(x) next to a cosf(x) into
+# one call to THAT instead: 87 places in the game then ran the platform's routine, not the game's (the x87
+# fsincos instruction through mingw on Windows, glibc's on Linux), and the two round differently in the
+# last place now and then, so the same game state came out differently on Windows and Linux. Not treating
+# them as builtins keeps every call on the game's own code, on every platform.
+add_compile_options(-fno-builtin-sinf -fno-builtin-cosf)
 
 # Optimisation: the software RSP + software rasteriser in port/fast3d are the
 # hot path and are very sensitive to -O level (the difference between ~1 fps
